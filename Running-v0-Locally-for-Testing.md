@@ -7,8 +7,8 @@ I used **homebrew** to install both, so currently executing out of the Cellar.
 `$ ./bin/kafka-server-start.sh config/server.properties`  
 
 Create the necessary topics ahead of time:  
-`$ ./bin/kafka-topics.sh --create --topic twitter-messages --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
-`$ ./bin/kafka-topics.sh --create --topic normalized-messages --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
+`$ ./bin/kafka-topics.sh --create --topic twitter-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
+`$ ./bin/kafka-topics.sh --create --topic normalized-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
 
 Import this project into an IDE, and run the mock producer class:  
 `MockTwitterStreamProducer`
