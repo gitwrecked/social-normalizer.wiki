@@ -2,17 +2,19 @@
 
 Install the following:
 
-1. http://www.kafkatool.com/ 
-2. https://flink.apache.org/
-3. https://kafka.apache.org/
-4. https://zookeeper.apache.org/
+1. https://flink.apache.org/
+1. https://kafka.apache.org/
+1. https://zookeeper.apache.org/
 
 ### OR
 
 On Mac, if you have homebrew installed:
 ```
 $ brew install kafka apache-flink zookeeper
-```
+```  
+
+Also, optionally [Kafka Tool](http://www.kafkatool.com/) for a visual representation of kafka topics/messages.  
+
 ---
 ## Steps  
 
