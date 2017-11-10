@@ -1,3 +1,21 @@
+## Prerequisites
+
+Install the following:
+
+1. http://www.kafkatool.com/ 
+2. https://flink.apache.org/
+3. https://kafka.apache.org/
+4. https://zookeeper.apache.org/
+
+### OR
+
+On Mac, if you have homebrew installed:
+```
+$ brew install kafka apache-flink zookeeper
+```
+---
+## Steps  
+
 1. Startup local dev instance of Zookeeper, then Kafka
 
 1. I used **homebrew** to install both, so currently executing out of the Cellar.  
