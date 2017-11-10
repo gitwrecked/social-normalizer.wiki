@@ -21,4 +21,8 @@ Check Kafka, verify `twitter-message-stream` and `normalized-message-stream` top
 
 If everything looks good so far, now its time to deploy the normalized to **flink**.
 
-\~_Documentation still in Progress_\~
+\~_Documentation still in Progress_\~  
+
+Useful Flink Metrics:  
++ `twitterMessageStream.numRecordsOut`  
++ `normalizedMessageStream.numRecordsIn`
