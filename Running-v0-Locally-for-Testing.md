@@ -37,8 +37,11 @@ Specify the following and submit:
 * Entry Class = `com.gitwrecked.social.TwitterMessageStreamNormalizer` 
 * Parallelism = `1`  
 
-Now go to the running jobs tab and select your job, you'll see a box with the following:
-``
+Now go to the running jobs tab and select your job, you'll see a box with something like:
+`source -> parse -> normalize -> sink`
+
+At this point if `MockTwitterStreamProducer` is not running, execute the process again.  
+
 
 
 Useful Flink Metrics:  
