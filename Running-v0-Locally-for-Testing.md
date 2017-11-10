@@ -1,51 +1,48 @@
-Startup local dev instance of Zookeeper, then Kafka
+1. Startup local dev instance of Zookeeper, then Kafka
 
-I used **homebrew** to install both, so currently executing out of the Cellar.  
-
+1. I used **homebrew** to install both, so currently executing out of the Cellar.  
 `$ cd /usr/local/Cellar/kafka/0.10.0.0/libexec`  
 `$ ./bin/zookeeper-server-start.sh config/zookeeper.properties`  
 `$ ./bin/kafka-server-start.sh config/server.properties`  
 
-Create the necessary topics ahead of time:  
+1. Create the necessary topics ahead of time:  
 `$ ./bin/kafka-topics.sh --create --topic twitter-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
 `$ ./bin/kafka-topics.sh --create --topic normalized-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
 
-Import this project into an IDE, and run the mock producer class:  
+1. Import this project into an IDE, and run the mock producer class:  
 `MockTwitterStreamProducer`
 
-Check the console to see if messages are being created.
+1. Check the console to see if messages are being created.
 
-Run the `TwitterStreamNormalizer` class.  
-Check the console to see if messages are being parsed and normalized.  
-Check Kafka, verify `twitter-message-stream` and `normalized-message-stream` topics are being populated.
+1. Run the `TwitterStreamNormalizer` class. Check the console to see if messages are being parsed and normalized. Check Kafka, verify `twitter-message-stream` and `normalized-message-stream` topics are being populated.
 
-If everything looks good so far, stop the `TwitterStreamNormalizer` process.
+1. If everything looks good so far, stop the `TwitterStreamNormalizer` process.
 
-Now its time to deploy the normalized to **flink**.
+1. Now its time to deploy the normalized to **flink**.
 
-Start your local flink instance, mine is also located in Cellar:  
+1. Start your local flink instance, mine is also located in Cellar:  
 `$ cd /usr/local/Cellar/apache-flink/1.3.2/libexec`  
 `$ ./bin/start-local.sh`
 
-Go to [http://localhost:8081/](http://localhost:8081/) to view the flink dashboard. 
+1. Go to [http://localhost:8081/](http://localhost:8081/) to view the flink dashboard. 
 
-Select **Submit a new Job** and find the jar on your local machine. If you have not generated it, run `./gradle jar` from the root of the project. A fat jar will be built in the `build/libs` directory.
+1. Select **Submit a new Job** and find the jar on your local machine. If you have not generated it, run `./gradle jar` from the root of the project. A fat jar will be built in the `build/libs` directory.
 
-Select upload, and once uploaded, check mark it. You'll now see an option to submit a job.
+1. Select upload, and once uploaded, check mark it. You'll now see an option to submit a job.
 
-Specify the following and submit:  
-* Entry Class = `com.gitwrecked.social.TwitterMessageStreamNormalizer` 
-* Parallelism = `1`  
+1. Specify the following and submit:  
+`Entry Class:com.gitwrecked.social.TwitterMessageStreamNormalizer`   
+`Parallelism:1`  
 
-Now go to the running jobs tab and select your job, you'll see a box with something like:
+1. Now go to the running jobs tab and select your job, you'll see a graph with something like:
 `source -> parse -> normalize -> sink`
 
-At this point if `MockTwitterStreamProducer` is not running, execute the process again.  
+1. Click the box, and you should now see tabs underneath the graph. Select task metrics and enable the following useful metrics:  
+ `twitterMessageStream.numRecordsOut`  
+ `normalizedMessageStream.numRecordsIn`  
 
+1. At this point if `MockTwitterStreamProducer` is not running, execute the process again.  
 
-
-Useful Flink Metrics:  
-+ `twitterMessageStream.numRecordsOut`  
-+ `normalizedMessageStream.numRecordsIn`
+1. You should be able to see data coming into flink, and you can verify by checking the metrics and by checking the `twitter-message-stream` and `normalized-message-stream` topics.   
 
 \~_Documentation still in Progress_\~  
