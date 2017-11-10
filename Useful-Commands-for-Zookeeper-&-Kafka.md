@@ -1,3 +1,7 @@
+Console producer create message
+
+`$ ./bin/kafka-console-producer.sh --broker-list localhost:9092 --topic twitter-messages`  
+
 Console consumer/producer startup  
 
 `$ ./bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic test-producer --zookeeper localhost:2181`  
