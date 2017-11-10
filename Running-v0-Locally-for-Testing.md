@@ -19,10 +19,30 @@ Run the `TwitterStreamNormalizer` class.
 Check the console to see if messages are being parsed and normalized.  
 Check Kafka, verify `twitter-message-stream` and `normalized-message-stream` topics are being populated.
 
-If everything looks good so far, now its time to deploy the normalized to **flink**.
+If everything looks good so far, stop the `TwitterStreamNormalizer` process.
 
-\~_Documentation still in Progress_\~  
+Now its time to deploy the normalized to **flink**.
+
+Start your local flink instance, mine is also located in Cellar:  
+`$ cd /usr/local/Cellar/apache-flink/1.3.2/libexec`  
+`$ ./bin/start-local.sh`
+
+Go to [http://localhost:8081/](http://localhost:8081/) to view the flink dashboard. 
+
+Select **Submit a new Job** and find the jar on your local machine. If you have not generated it, run `./gradle jar` from the root of the project. A fat jar will be built in the `build/libs` directory.
+
+Select upload, and once uploaded, check mark it. You'll now see an option to submit a job.
+
+Specify the following and submit:  
+* Entry Class = `com.gitwrecked.social.TwitterMessageStreamNormalizer` 
+* Parallelism = `1`  
+
+Now go to the running jobs tab and select your job, you'll see a box with the following:
+``
+
 
 Useful Flink Metrics:  
 + `twitterMessageStream.numRecordsOut`  
 + `normalizedMessageStream.numRecordsIn`
+
+\~_Documentation still in Progress_\~  
