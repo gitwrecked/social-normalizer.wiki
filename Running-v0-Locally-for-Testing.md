@@ -1,6 +1,6 @@
 Startup local dev instance of Zookeeper, then Kafka
 
-I used brew to install both, so currently executing out of the Cellar  
+I used **homebrew** to install both, so currently executing out of the Cellar  
 
 `$ cd /usr/local/Cellar/kafka/0.10.0.0/libexec`  
 `$ ./bin/zookeeper-server-start.sh config/zookeeper.properties`  
