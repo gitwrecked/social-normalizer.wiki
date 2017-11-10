@@ -2,9 +2,9 @@
 
 Install the following:
 
-1. https://flink.apache.org/
-1. https://kafka.apache.org/
-1. https://zookeeper.apache.org/
+1. [apache-flink@1.3.2](https://flink.apache.org/)
+1. [kafka@0.10.0.0](https://kafka.apache.org/)
+1. [zookeeper@3.4.10](https://zookeeper.apache.org/)
 
 ### OR
 
