@@ -11,4 +11,4 @@ Import this project into IDE, and run the mock producer:
 
 Check the console to see if messages are being sent to kafka
 
-TBD
+If so
