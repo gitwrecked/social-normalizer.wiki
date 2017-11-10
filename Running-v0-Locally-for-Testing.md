@@ -26,9 +26,9 @@
 
 1. Go to [http://localhost:8081/](http://localhost:8081/) to view the flink dashboard. 
 
-1. Select **Submit a new Job** and find the jar on your local machine. If you have not generated it, run `./gradle jar` from the root of the project. A fat jar will be built in the `build/libs` directory.
+1. Select **Submit a new Job** and find the jar on your local machine. If you have not generated it, run `./gradle jar` from the root of the `social-normalizer` project. A fat jar will be built in the `build/libs` directory.
 
-1. Select upload, and once uploaded, check mark it. You'll now see an option to submit a job.
+1. Select upload, and once uploaded, checkmark it. You'll now see an option to submit a job.
 
 1. Specify the following and submit:  
 `Entry Class:com.gitwrecked.social.TwitterMessageStreamNormalizer`   
@@ -43,6 +43,6 @@
 
 1. At this point if `MockTwitterStreamProducer` is not running, execute the process again.  
 
-1. You should be able to see data coming into flink, and you can verify by checking the metrics and by checking the `twitter-message-stream` and `normalized-message-stream` topics.   
+1. You should be able to see data coming into flink, and you can verify by checking the metrics and by checking the `twitter-message-stream` and `normalized-message-stream` topics in kafka.   
 
 \~_Documentation still in Progress_\~  
