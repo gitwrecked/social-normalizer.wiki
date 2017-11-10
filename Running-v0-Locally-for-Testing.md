@@ -43,6 +43,6 @@
 
 1. At this point if `MockTwitterStreamProducer` is not running, execute the process again.  
 
-1. You should be able to see data coming into flink, and you can verify by checking the metrics and by checking the `twitter-message-stream` and `normalized-message-stream` topics in kafka.   
+1. You should be able to see data coming into flink, and you can verify by checking the metrics and by checking the `twitter-message-stream` and `normalized-message-stream` topics in `kafkatool`.   
 
 \~_Documentation still in Progress_\~  
