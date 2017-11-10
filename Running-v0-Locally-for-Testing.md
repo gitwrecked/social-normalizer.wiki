@@ -17,7 +17,7 @@ Check the console to see if messages are being created.
 
 Run the `TwitterStreamNormalizer` class.  
 Check the console to see if messages are being parsed and normalized.  
-Check Kafka, verify `twitter-messages` and `normalized-messages` topics are being populated.
+Check Kafka, verify `twitter-message-stream` and `normalized-message-stream` topics are being populated.
 
 If everything looks good so far, now its time to deploy the normalized to **flink**.
 
