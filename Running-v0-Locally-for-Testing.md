@@ -15,21 +15,6 @@ $ brew install kafka apache-flink zookeeper
 
 Also, optionally [Kafka Tool](http://www.kafkatool.com/) for a visual representation of kafka topics/messages.  
 
-Install the `social-cdm` jar to your local maven repo:  
-```
-$ git clone https://github.com/gitwrecked/social-cdm.git
-$ cd social-cdm
-$ ./gradlew publishToMavenLocal 
-```  
-
-Verify it was installed properly by checking your m2 repo for the new jar at  
-`.m2/repository/com/gitwrecked/social/social-cdm/0.0.1-SNAPSHOT`   
-
-**OR** attempt to build the social-normalizer project by running the following command:
-```
-$ ./gradlew jar
-```  
-
 ---
 ## Steps  
 
