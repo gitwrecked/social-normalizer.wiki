@@ -8,10 +8,8 @@ Install the following:
 
 ### OR
 
-On Mac, if you have homebrew installed:
-```
-$ brew install kafka apache-flink zookeeper
-```  
+On Mac, if you have homebrew installed:  
+`$ brew install kafka apache-flink zookeeper`  
 
 Also, optionally [Kafka Tool](http://www.kafkatool.com/) for a visual representation of kafka topics/messages.  
 
@@ -21,17 +19,13 @@ Also, optionally [Kafka Tool](http://www.kafkatool.com/) for a visual representa
 1. Startup local dev instance of Zookeeper, then Kafka
 
 1. I used **homebrew** to install both, so currently executing out of the Cellar.  
-```
-$ cd /usr/local/Cellar/kafka/0.10.0.0/libexec
-$ ./bin/zookeeper-server-start.sh config/zookeeper.properties
-$ ./bin/kafka-server-start.sh config/server.properties
-```  
+`$ cd /usr/local/Cellar/kafka/0.10.0.0/libexec`  
+`$ ./bin/zookeeper-server-start.sh config/zookeeper.properties`  
+`$ ./bin/kafka-server-start.sh config/server.properties`  
 
 1. Create the necessary topics ahead of time:  
-```
-$ ./bin/kafka-topics.sh --create --topic twitter-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1
-$ ./bin/kafka-topics.sh --create --topic normalized-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1
-```
+`$ ./bin/kafka-topics.sh --create --topic twitter-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`  
+`$ ./bin/kafka-topics.sh --create --topic normalized-message-stream --zookeeper localhost:2181 --partitions 1 --replication-factor 1`
 
 1. Import this project into an IDE, and run the mock producer class:  
 `MockTwitterStreamProducer`
@@ -45,10 +39,8 @@ $ ./bin/kafka-topics.sh --create --topic normalized-message-stream --zookeeper l
 1. Now its time to deploy the normalized to **flink**.
 
 1. Start your local flink instance, mine is also located in Cellar:  
-```
-$ cd /usr/local/Cellar/apache-flink/1.3.2/libexec
-$ ./bin/start-local.sh
-```
+`$ cd /usr/local/Cellar/apache-flink/1.3.2/libexec`  
+`$ ./bin/start-local.sh`
 
 1. Go to [http://localhost:8081/](http://localhost:8081/) to view the flink dashboard. 
 
@@ -57,10 +49,11 @@ $ ./bin/start-local.sh
 1. Select upload, and once uploaded, checkmark it. You'll now see an option to submit a job.
 
 1. Specify the following and submit:  
-```
-Entry Class:com.gitwrecked.social.TwitterMessageStreamNormalizer
-Parallelism:1
-```
+`Entry Class:com.gitwrecked.social.TwitterMessageStreamNormalizer`  
+`Parallelism:1`  
+
+1. Alternatively, you can deploy the jar from command line:  
+`$ flink run -c com.gitwrecked.social.TwitterMessageStreamNormalizer -p 1 ./build/libs/social-normalizer.jar`  
 
 1. Now go to the running jobs tab and select your job, you'll see a graph with something like:
 `source -> parse -> normalize -> sink`
